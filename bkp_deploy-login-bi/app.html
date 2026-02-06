@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard - Área Técnica</title>
+    <link rel="stylesheet" href="app.css" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=arrow_menu_open" />
+    
+    <!-- MSAL Library -->
+    <script type="text/javascript" src="https://alcdn.msauth.net/browser/2.35.0/js/msal-browser.min.js"></script>
+
+    <style>
+      /* Esconde o conteúdo por padrão até validar o login */
+      #protected-content { display: none; }
+      
+      #unauthorized-msg {
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 100vh;
+        text-align: center;
+        font-family: 'Inter', sans-serif;
+      }
+      .btn-back { background: #005a9e; color: white; padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer; text-decoration: none; margin-top: 20px; display: inline-block; }
+    </style>
+  </head>
+  <body>
+
+    <!-- Mensagem para usuários não logados -->
+    <div id="unauthorized-msg">
+      <span class="material-symbols-rounded" style="font-size: 64px; color: #d9534f;">lock</span>
+      <h2>Usuário não autenticado</h2>
+      <p>Você precisa realizar o login na página inicial para acessar os dashboards.</p>
+      <a href="index.html" class="btn-back">Ir para Login</a>
+    </div>
+
+    <!-- CONTEÚDO PROTEGIDO (TODO O SEU HTML ORIGINAL AQUI) -->
+    <div id="protected-content">
+        <button class="sidebar-menu-button">
+          <span class="material-symbols-rounded">menu</span>
+        </button>
+
+        <aside class="sidebar">
+          <header class="sidebar-header">
+            <a href="#" class="header-logo">
+              <img src="logo_rioonibus.png" alt="RioÔnibus" />
+            </a>
+            <button class="sidebar-toggler">
+              <span id="chevron_left" class="material-symbols-rounded">chevron_left</span>
+              <span id="keep" class="material-symbols-rounded">keep</span>
+            </button>
+          </header>
+
+          <nav class="sidebar-nav">
+            <ul class="nav-list primary-nav">
+              
+              <li class="nav-item dropdown-container">
+                <a href="#" class="nav-link dropdown-toggle" onclick="loadDashboardIframe('capa')">
+                  <span class="material-symbols-rounded">home</span>
+                  <span class="nav-label">Início</span>
+                </a>
+              </li>
+
+              <!-- CONSÓRCIOS -->
+              <li class="nav-item dropdown-container">
+                <a href="#" class="nav-link dropdown-toggle">
+                  <span class="material-symbols-rounded">grid_view</span>
+                  <span class="nav-label">Consórcios</span>
+                  <span class="dropdown-icon material-symbols-rounded">keyboard_arrow_down</span>
+                </a>
+                <ul class="dropdown-menu">
+                  <li class="nav-item"><a href="#" class="nav-link dropdown-link" onclick="loadDashboardIframe('consorcios.frota')">Frota</a></li>
+                  <li class="nav-item"><a href="#" class="nav-link dropdown-link" onclick="loadDashboardIframe('consorcios.meio_ambiente')">Meio ambiente</a></li>
+                  <li class="nav-item"><a href="#" class="nav-link dropdown-link" onclick="loadDashboardIframe('consorcios.rdo')">RDO</a></li>
+                  <li class="nav-item"><a href="#" class="nav-link dropdown-link" onclick="loadDashboardIframe('consorcios.seguranca_faleonibus')">Segurança e fale ônibus</a></li>
+                  <li class="nav-item"><a href="#" class="nav-link dropdown-link" onclick="loadDashboardIframe('consorcios.subsidio')">Subsídio</a></li>
+                </ul>
+              </li>
+            
+              <!-- EMPRESAS -->
+              <li class="nav-item dropdown-container">
+                <a href="#" class="nav-link dropdown-toggle">
+                  <span class="material-symbols-rounded">work</span>
+                  <span class="nav-label">Empresas</span>
+                  <span class="dropdown-icon material-symbols-rounded">keyboard_arrow_down</span>
+                </a>
+                <ul class="dropdown-menu">
+                  <li class="nav-item"><a href="#" class="nav-link dropdown-link" onclick="loadDashboardIframe('empresas.rdo_evolutivo')">RDO Evolutivo</a></li>
+                </ul>
+              </li>
+
+              <!-- OPERAÇÃO -->
+              <li class="nav-item dropdown-container">
+                <a href="#" class="nav-link dropdown-toggle">
+                  <span class="material-symbols-rounded">directions_bus</span>
+                  <span class="nav-label">Operação</span>
+                  <span class="dropdown-icon material-symbols-rounded">keyboard_arrow_down</span>
+                </a>
+                <ul class="dropdown-menu">
+                  <li class="nav-item"><a href="#" class="nav-link dropdown-link" onclick="loadDashboardIframe('operacao.servico_gps_x_validador')">Serviço GPS x Validador</a></li>
+                  <li class="nav-item"><a href="#" class="nav-link dropdown-link" onclick="loadDashboardIframe('operacao.tecnologia_planejada_x_operada')">Tec. Planejada x Operada</a></li>
+                  <li class="nav-item"><a href="#" class="nav-link dropdown-link" onclick="loadDashboardIframe('operacao.carros_nao_identificados')">Carros não Identificados</a></li>
+                  <li class="nav-item"><a href="#" class="nav-link dropdown-link" onclick="loadDashboardIframe('operacao.temperatura_viagem')">Temperatura viagem</a></li>
+                  <li class="nav-item"><a href="#" class="nav-link dropdown-link" onclick="loadDashboardIframe('operacao.planejamento_demanda')">Planejamento/Demanda</a></li>
+                </ul>
+              </li>
+
+              <!-- CADASTRO -->
+              <li class="nav-item dropdown-container">
+                <a href="#" class="nav-link dropdown-toggle">
+                  <span class="material-symbols-rounded">list_alt</span>
+                  <span class="nav-label">Cadastro</span>
+                  <span class="dropdown-icon material-symbols-rounded">keyboard_arrow_down</span>
+                </a>
+                <ul class="dropdown-menu">
+                  <li class="nav-item"><a href="#" class="nav-link dropdown-link" onclick="loadDashboardIframe('cadastro.ordem_de_servico')">Ordem de serviço</a></li>
+                  <li class="nav-item"><a href="#" class="nav-link dropdown-link" onclick="loadDashboardIframe('cadastro.intervalo_viagens')">Intervalo Viagens</a></li>
+                  <li class="nav-item"><a href="#" class="nav-link dropdown-link" onclick="loadDashboardIframe('cadastro.fiscalizacao_lacre')">Fiscalização - Lacre</a></li>
+                  <li class="nav-item"><a href="#" class="nav-link dropdown-link" onclick="loadDashboardIframe('tecnologia_planejada_por_servico')">Tec. Planejada por Serviço</a></li>
+                </ul>
+              </li>
+
+              <!-- IQT -->
+              <li class="nav-item dropdown-container">
+                <a href="#" class="nav-link dropdown-toggle">
+                  <span class="material-symbols-rounded">verified</span>
+                  <span class="nav-label">IQT</span>
+                  <span class="dropdown-icon material-symbols-rounded">keyboard_arrow_down</span>
+                </a>
+                <ul class="dropdown-menu">
+                  <li class="nav-item"><a href="#" class="nav-link dropdown-link" onclick="loadDashboardIframe('iqt.iqt')">IQT</a></li>
+                  <li class="nav-item"><a href="#" class="nav-link dropdown-link" onclick="loadDashboardIframe('iqt.ia')">IA</a></li>
+                  <li class="nav-item"><a href="#" class="nav-link dropdown-link" onclick="loadDashboardIframe('iqt.iac')">IAC</a></li>
+                  <li class="nav-item"><a href="#" class="nav-link dropdown-link" onclick="loadDashboardIframe('iqt.ifpa')">IFPA</a></li>
+                  <li class="nav-item"><a href="#" class="nav-link dropdown-link" onclick="loadDashboardIframe('iqt.imf')">IMF</a></li>
+                  <li class="nav-item"><a href="#" class="nav-link dropdown-link" onclick="loadDashboardIframe('iqt.reclamacoes')">Reclamações</a></li>
+                </ul>
+              </li>
+
+              <!-- JAÉ -->
+              <li class="nav-item dropdown-container">
+                <a href="#" class="nav-link dropdown-toggle">
+                  <span class="material-symbols-rounded">credit_card</span>
+                  <span class="nav-label">Jaé</span>
+                  <span class="dropdown-icon material-symbols-rounded">keyboard_arrow_down</span>
+                </a>
+                <ul class="dropdown-menu">
+                  <li class="nav-item"><a href="#" class="nav-link dropdown-link" onclick="loadDashboardIframe('jae.jae_transacoes_validador')">Transações Validador</a></li>
+                  <li class="nav-item"><a href="#" class="nav-link dropdown-link" onclick="loadDashboardIframe('jae.evolutivo_passageiros_receita')">Passageiros e Receita</a></li>
+                </ul>
+              </li>
+
+            </ul>
+            
+            <ul class="nav-list secondary-nav">
+              <li class="nav-item dropdown-container">
+                <a href="#" class="nav-link dropdown-toggle" onclick="loadFormIframe()">
+                  <span class="material-symbols-rounded">help</span>
+                  <span class="nav-label">Suporte</span>
+                </a>
+              </li>
+              <li class="nav-item dropdown-container">
+                <a href="#" class="nav-link dropdown-toggle" onclick="signOut()">
+                  <span class="material-symbols-rounded">logout</span>
+                  <span class="nav-label">Sair</span>
+                </a>
+              </li>
+            </ul>
+          </nav>
+        </aside>
+
+        <nav class="wrapper">
+          <main class="main-content">
+            <div id="dashboard-container" style="width:100%; height: calc(100vh - 60px); overflow:auto;">
+              <iframe id="dashboard-iframe" src="" frameborder="0" style="width:100%; height:100%; display:block;"></iframe>
+              <div id="manual-container" style="display:none; width:100%; padding:20px;"></div>
+            </div>
+          </main>
+          <footer class="footer-main" id="footer">
+            <div id="footer-buttons"></div>
+            <div class="footer-content">
+              <p>© 2025 - Área Técnica - Rio Ônibus. Todos os direitos reservados.</p>
+            </div>
+          </footer>
+        </nav>
+    </div>
+
+    <!-- SCRIPTS DE CONTROLE -->
+    <script>
+      const msalConfig = {
+        auth: {
+          clientId: "71eadc39-293c-45e0-b8be-101a8a8f4a9f",
+          authority: "https://login.microsoftonline.com/423aedb9-da1f-4bab-b1a9-20f25b01a7fc"
+        },
+        cache: { cacheLocation: "localStorage" }
+      };
+      const msalInstance = new msal.PublicClientApplication(msalConfig);
+
+      function checkAuth() {
+
+  const accounts = msalInstance.getAllAccounts();
+
+  if (accounts.length > 0) {
+
+      document.getElementById("protected-content").style.display = "block";
+      document.getElementById("unauthorized-msg").style.display = "none";
+
+      // mostra nome do usuário se quiser usar depois
+      localStorage.setItem("userName", accounts[0].name);
+
+  }
+  else {
+
+      document.getElementById("protected-content").style.display = "none";
+      document.getElementById("unauthorized-msg").style.display = "flex";
+
+  }
+
+}
+
+      async function signOut() {
+        const account = msalInstance.getAllAccounts()[0];
+        await msalInstance.logoutPopup({ account: account || undefined });
+        window.location.href = "index.html";
+      }
+
+      checkAuth();
+
+		  // Carrega o dashboard de capa automaticamente após validar o login
+		  window.addEventListener('DOMContentLoaded', function() {
+			const accounts = msalInstance.getAllAccounts();
+			if (accounts.length > 0) {
+			  // Aguarda um pequeno delay para garantir que o script.js carregou
+			  setTimeout(function() {
+				if (typeof loadDashboardIframe === 'function') {
+				  loadDashboardIframe('capa'); // Carrega o dashboard de capa
+				}
+			  }, 500);
+			}
+		  });
+	  
+    </script>
+
+    <!-- Seus scripts originais de funcionamento do menu -->
+    <script src="script.js"></script>
+    <script src="var.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  </body>
+</html>

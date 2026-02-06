@@ -1,0 +1,140 @@
+/* Importing Google Fonts - Poppins */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+:root{
+  --azul-principal: #1c315e; /* Um tom de azul mais profissional */
+  --branco: #f8f9fa;
+  --azul-secundario: #5072a7; /* Um tom mais claro para detalhes */
+  --cinza-claro: #e9ecef;
+  --texto-principal: #343a40;
+  --texto-secundario: #6c757d;
+  font-size: 16px; /* Base font size for rem units */
+}
+
+body, html {
+  height: 100dvh;
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(to right bottom, var(--azul-principal), var(--azul-secundario)); /* Gradiente suave de fundo */
+  font-family: 'Poppins', sans-serif;
+  color: var(--texto-principal);
+  overflow: auto; /* Permite rolagem se necessário */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.wrapper {
+  background-color: var(--branco);
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+  display: flex;
+  width: 80%;
+  max-width: 960px; /* Largura máxima para telas maiores */
+  height: 80%;
+  max-height: 600px; /* Altura máxima para telas maiores */
+}
+
+/* Painel lateral (esquerda) */
+.side-panel {
+  background-color: var(--azul-principal);
+  color: var(--branco);
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 40%;
+}
+
+.side-panel h1 {
+  font-size: 2.5rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+.side-panel p {
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.5;
+  text-align: center;
+  color: var(--cinza-claro);
+}
+
+/* Painel de login (direita) */
+.signin-panel {
+  flex: 1;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: stretch;
+  background: linear-gradient(#F1F3FF, #CBD4FF);
+}
+
+.signin-panel h2 {
+  font-size: 2rem;
+  font-weight: 500;
+  margin-bottom: 1.5rem;
+  text-align: center;
+  color: var(--texto-principal);
+}
+
+.btn-enter {
+  background-color: var(--azul-secundario);
+  color: var(--branco);
+  border: none;
+  border-radius: 4px;
+  width: 3rem;
+  padding: .1rem;
+  font-size: 1.1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.btn-enter:hover {
+  background-color: #375a8d;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+  .wrapper {
+    flex-direction: column;
+    width: 95%;
+    height: auto;
+    max-height: none;
+  }
+
+  .side-panel {
+    width: 100%;
+    padding: 2rem;
+  }
+
+  .signin-panel h1, h2, p {
+    margin-right: 3rem;
+  }
+
+  .signin-panel {
+    width: 100%;
+    padding: 2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .side-panel h1 {
+    font-size: 2rem;
+    margin-right: 3rem;
+  }
+
+  .signin-panel h2 {
+    font-size: 1.8rem;
+  }
+
+  .btn-enter {
+    font-size: 1.1rem;
+    padding: .1rem;
+  }
+}
